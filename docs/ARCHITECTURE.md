@@ -421,7 +421,7 @@ predates the covering export stay unpaired.
   - On demand from Settings › Data & backups.
 - **Export:** `GET /api/export` returns a zip with one CSV per table plus
   `manifest.json` (schema version, row counts).
-- **Restore** is manual by design (README "Backup and restore"):
+- **Restore** is manual by design (docs/OPERATIONS.md "Backup and restore"):
   - Stop the container.
   - Move `ledger.db` and its `-wal`/`-shm` files aside, copy a backup in, start.
   - An older backup migrates forward after its own pre-migration backup.

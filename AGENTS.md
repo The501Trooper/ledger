@@ -42,7 +42,7 @@ docker compose up -d --build                          # production-like, http://
 
 ## Definition of done
 - `scripts/dev.py check` passes.
-- Docs touched by the change are updated (ARCHITECTURE, DATA_MODEL, IMPORT_FORMATS, README).
+- Docs touched by the change are updated (ARCHITECTURE, DATA_MODEL, IMPORT_FORMATS, README, OPERATIONS).
 - The issue file's `status`/`updated` is updated, `scripts/dev.py issues` is re-run, and
   `docs/ROADMAP.md` reflects the milestone state.
 - `CHANGELOG.md` has an entry under `## [Unreleased]`.

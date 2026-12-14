@@ -1,79 +1,152 @@
 # Ledger
 
-Personal, LAN-only finance app: upload Chase CSV exports, keep the full history, label and
-analyze spending. Loans (a lender's saved transaction page, or typed balances) are tracked
-with a progress page. See `AGENTS.md` for development and `docs/` for design.
+**A self-hosted personal finance app for Chase bank exports.** Drop in the CSV files
+you download from Chase, and Ledger keeps a permanent, de-duplicated history. It helps
+you label every transaction and shows you where the money goes. It runs in one Docker
+container on your own network, with no accounts, no cloud and no subscription.
 
-Built for one household's Chase accounts; it is shared as-is, with no support promised. MIT licensed (see `LICENSE`).
+![Dashboard](docs/screenshots/dashboard.png)
 
-## Run
-```
-copy .env.example .env      # set LEDGER_PORT if 3050 is taken
+> Screenshots show invented demo data (see [Try it with demo data](#try-it-with-demo-data)).
+
+## Features
+
+- **Import that never double-counts.** Re-uploading overlapping exports adds only the new
+  rows. Pending charges are reconciled when they post. Original files are archived.
+- **Fast labelling.** Review groups unlabelled transactions by merchant, so one decision
+  labels dozens of rows. Rules label future imports automatically. Rule suggestions
+  come from your history, a built-in list of common merchants, and Chase's own
+  categories. A "Seen before" step catches merchants you've already sorted.
+- **Transfers handled properly.** Moves between your own accounts are paired, including
+  card autopays, and kept out of income and spending. Repeating transfers, like a monthly
+  allowance, can be given a label of their own.
+- **Analytics.** Dashboard, spending breakdown (treemap, by month, by payee), cash flow
+  and savings rate, comparisons against the previous period or a year earlier.
+- **Budgets** per category and month, with history.
+- **Recurring charges** detected automatically: subscriptions, bills, paychecks, and
+  missed or changed amounts.
+- **Balances and net worth** per account, plus a **cash-flow forecast** of the lowest
+  point ahead.
+- **Account groups** (e.g. *Joint* vs. personal accounts) scope every report. Money
+  crossing the group's boundary counts as income or spending.
+- **Split transactions**, tags, notes, and a keyboard-driven grid for bulk edits.
+- **Loans:** liability accounts with principal/interest history and payments linked from
+  checking.
+- **Safe by default:** nightly verified backups, a backup before every upgrade, an
+  optional NAS copy, and a full CSV export, so your data is never locked in.
+
+## Screenshots
+
+| | |
+|---|---|
+| **Spending:** breakdown by group, category and payee | **Review › Groups:** label a whole merchant at once |
+| ![Spending](docs/screenshots/spending.png) | ![Review groups](docs/screenshots/review-groups.png) |
+| **Grid:** every transaction, filter and bulk edit | **Transfers:** paired automatically, label repeating ones |
+| ![Grid](docs/screenshots/review-grid.png) | ![Transfers](docs/screenshots/review-transfers.png) |
+| **Budgets:** per category and month | **Balances:** per account and net worth |
+| ![Budgets](docs/screenshots/budgets.png) | ![Balances](docs/screenshots/balances.png) |
+
+## Quick start
+
+You need [Docker](https://docs.docker.com/get-docker/) with Compose.
+
+```sh
+git clone https://github.com/The501Trooper/ledger.git
+cd ledger
+cp .env.example .env          # Windows: copy .env.example .env
 docker compose up -d --build
 ```
-Open `http://<host>:<LEDGER_PORT>`.
 
-## Upgrade
-`git pull` then `docker compose up -d --build`. Migrations run automatically on start.
+Open `http://localhost:3050` (or `http://<server-ip>:3050` from another device). To use
+a different port, set `LEDGER_PORT` in `.env`.
 
-## Backup and restore
-Everything lives in `./data`: `ledger.db`, `uploads/` (original CSVs) and `backups/`.
+### Getting your data in
 
-### Backups
-- **Automatic copies.** All of them are consistent copies made with `VACUUM INTO` and
-  pass `PRAGMA integrity_check`:
-  - **Nightly** at `BACKUP_HOUR` (default 03:00, local `TZ`). If the app was down at
-    that hour, it catches up on the next start.
-  - **Before every migration** (an upgrade).
-  - **Before an import is deleted.**
-- **Manual:** Settings › Data & backups › **Backup now**. The same page lists and
-  downloads backups and makes an **export zip** (one CSV per table plus
-  `manifest.json`), so the data is never locked in.
-- **Retention:** `BACKUP_KEEP` (default 30) nightly copies and as many manual ones.
-  Safety copies (`pre-migrate-…`, `pre-delete-import-…`) are kept 90 days. Only one
-  pre-migration copy is made per day for the same upgrade, so a failing upgrade that
-  restarts in a loop can't fill the disk.
-- **File names:** `ledger-YYYYMMDD-HHMMSS-ffffff-<reason>.db`.
-- **NAS copy** (opt-in). Every backup is also written to `/backup` when that is mounted,
-  with the same retention. Docker Desktop on Windows can't mount a mapped drive such as
-  `B:`, so pick one of these:
-  1. **CIFS volume** (`compose.nas.yaml`; the app verifies each copy, catches up after an
-     outage, prunes, and shows errors on Settings › Data & backups).
-     - In `.env`, set `COMPOSE_FILE=compose.yaml;compose.nas.yaml` (`;` on Windows, `:`
-       elsewhere), `NAS_USER`, `NAS_PASSWORD` and `NAS_BACKUP_SHARE`
-       (e.g. `//nas.local/backups/ledger`).
-     - The folder must already exist on the NAS.
-     - Run `docker compose up -d`. Without `COMPOSE_FILE` the app runs without the copy,
-       so a wrong password can't stop it starting.
-     - Volume options are fixed when the volume is created. After changing the password
-       or the folder, run `docker compose down` and `docker volume rm ledger_nas-backup`
-       first.
-  2. **Scheduled copy on the host** (no credentials in Docker). Add a daily task, for
-     with Windows Task Scheduler, that runs:
-     `robocopy <repo>\data\backups \\<nas>\<share>\ledger ledger-*.db /XO /R:2 /W:30`
-     - Use the UNC path, not `B:`: a task that runs while you're logged off can't see
-       mapped drives.
-     - robocopy doesn't prune, so this folder keeps every copy; tidy it by hand now and
-       then.
+1. In Chase online banking, open an account's activity and choose **Download account
+   activity** → **CSV**. Do this for each checking, savings and credit card account.
+   Files are named like `Chase1234_Activity_20261214.csv`, where 1234 is the last four
+   digits Ledger uses to match the account.
+2. In Ledger, go to **Imports** and drop all the files in at once. For a new account,
+   click **Create ··1234** on its file, then **Commit**.
+3. Go to **Review › Groups** and label your merchants. Accept rule suggestions so the next
+   import labels itself.
 
-### Restore
-Restore from any `data/backups/ledger-*.db` file, or from a downloaded or NAS copy.
-1. `docker compose down`
-2. Move the current database aside. Move the `-wal`/`-shm` files too, or SQLite would
-   replay them onto the restored file:
-   `mkdir data\before-restore-2026-10-09` (use today's date, so an earlier restore's
-   folder is never in the way), then
-   `move data\ledger.db* data\before-restore-2026-10-09\`
-3. Copy the backup in as `data\ledger.db`:
-   `copy data\backups\ledger-20261009-030000-000000-nightly.db data\ledger.db`
-4. `docker compose up -d`. A backup from an older version is migrated forward on start,
-   after its own pre-migration backup.
-5. Check it:
-   - `curl.exe http://localhost:3050/api/health` shows `"status":"ok"` and the schema
-     version. Use `curl.exe`, because in Windows PowerShell `curl` is a different
-     command.
-   - The Grid row count matches what you expect.
-   - Once you're happy, delete the `data\before-restore-…` folder.
+Import again whenever you like. Overlapping date ranges are fine.
 
-`tests/test_restore.py` exercises this procedure. A drill with the real image was run
-before M8 shipped; see `docs/issues/CHORE-0001.md`.
+### Try it with demo data
+
+`scripts/demo_data.py` writes two years of invented exports for a made-up household
+(checking, savings and a credit card). It only needs Python 3:
+
+```sh
+python scripts/demo_data.py demo-exports
+```
+
+Then drop the three files from `demo-exports/` into **Imports**. To load them into an
+**empty** instance in one step, including rules and budgets, add
+`--seed http://localhost:3050` (this needs the `httpx` package).
+
+## Configuration
+
+Set these in `.env`:
+
+| Variable | Default | What it does |
+|---|---|---|
+| `LEDGER_PORT` | `3050` | Port the web UI is published on |
+| `TZ` | `UTC` | Timezone for dates and the nightly backup |
+| `BACKUP_HOUR` | `3` | Hour (local time) of the nightly backup |
+| `BACKUP_KEEP` | `30` | Nightly and manual backups to keep |
+| `COMPOSE_FILE`, `NAS_USER`, `NAS_PASSWORD`, `NAS_BACKUP_SHARE` | unset | Optional copy of every backup to a NAS share. See [Operations](docs/OPERATIONS.md) |
+
+All data lives in `./data`: the SQLite database, the original uploaded files and the
+backups.
+
+## Upgrading, backups and restore
+
+```sh
+git pull
+docker compose up -d --build   # migrations run on start, after an automatic backup
+```
+
+Backups run nightly and before every upgrade. You can also make one, download one or
+export everything as CSV from **Settings › Data & backups**. The NAS copy and the
+step-by-step restore are in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
+## Security and privacy
+
+- **No login.** Ledger is built for a trusted home network. **Don't expose it to the
+  internet.** If you need remote access, put it behind a VPN (e.g. WireGuard or
+  Tailscale) or an authenticating reverse proxy.
+- Your data never leaves your machine: there's no telemetry and no external API. The
+  only outside request is the UI's web fonts from Google Fonts.
+- Bank exports and the database are in `./data`, which is excluded from git.
+
+## Limitations
+
+- Bank formats: **Chase** checking/savings and credit card CSVs, plus a credit-union
+  style saved HTML loan history. Other banks need a new parser in
+  `backend/ledger/importers/` (OFX is on the roadmap).
+- Single user, US dollars, one household.
+- Built for one family's needs and shared as-is, with no promise of support.
+
+## Development
+
+Stack: **FastAPI**, **SQLAlchemy/Alembic** and **SQLite** on the backend; **React**,
+**TypeScript**, **Vite** and **ECharts** on the frontend. One container serves both.
+
+```sh
+python -m venv backend/.venv
+backend/.venv/bin/pip install -e "backend[dev]"   # Windows: backend\.venv\Scripts\pip
+npm --prefix frontend install
+backend/.venv/bin/python scripts/dev.py check     # lint, types and all tests
+backend/.venv/bin/python scripts/dev.py serve     # API on :8000 with a dev database
+npm --prefix frontend run dev                     # UI on :5173
+```
+
+Start with [AGENTS.md](AGENTS.md) (conventions and invariants) and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The data model, import formats, design
+decisions and the issue tracker are all in [docs/](docs/).
+
+## License
+
+[MIT](LICENSE)

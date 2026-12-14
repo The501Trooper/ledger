@@ -4,6 +4,9 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 ### Added
+- **README for new users** with screenshots (`docs/screenshots/`, invented data), and
+  `scripts/demo_data.py`, which writes two years of made-up Chase exports and can seed an
+  empty instance. Upgrade, backup, NAS and restore details moved to `docs/OPERATIONS.md`.
 - **Transfer rules** (FEAT-0023, migration 0014): a rule can match transfers by the accounts
   they move money between ("From Checking to Pat - Checking, $100 → Allowance"). It labels
   both sides of each pair, and older unpaired rows that name the other account

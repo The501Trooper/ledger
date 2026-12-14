@@ -1,4 +1,4 @@
-# Opt-in NAS copy of every backup (README "Backup and restore"). Enabled from .env with
+# Opt-in NAS copy of every backup (docs/OPERATIONS.md "Backup and restore"). Enabled from .env with
 #   COMPOSE_FILE=compose.yaml;compose.nas.yaml
 # plus NAS_USER / NAS_PASSWORD / NAS_BACKUP_SHARE (//host/share/folder). Kept out of
 # compose.yaml so a missing or wrong password can never stop the app from starting.

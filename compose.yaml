@@ -11,7 +11,7 @@ services:
       - "${LEDGER_PORT:-3050}:8000"
     environment:
       TZ: ${TZ:-UTC}
-      # Backups (README "Backup and restore"): nightly hour (local time) and how many
+      # Backups (docs/OPERATIONS.md): nightly hour (local time) and how many
       # nightly / manual copies to keep each.
       LEDGER_BACKUP_HOUR: ${BACKUP_HOUR:-3}
       LEDGER_BACKUP_KEEP: ${BACKUP_KEEP:-30}

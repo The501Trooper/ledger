@@ -17,7 +17,7 @@ See spec `docs/superpowers/specs/2026-10-09-ledger-design.md` §8.
 - [x] Restore from backup tested
   - Automated: `tests/test_restore.py`.
   - Drill, 2026-10-09: the M8 image ran as a scratch container on port 3051 with a
-    copy of the live data, using the README procedure.
+    copy of the live data, using the restore procedure (now in docs/OPERATIONS.md).
     - **Backup now, then restore:** the account added after the backup was gone. 2,554
       transactions, 7 accounts and an all-time net of −610.71 matched the baseline.
     - **Restoring the schema-0004 backup taken before M7:** the backup
