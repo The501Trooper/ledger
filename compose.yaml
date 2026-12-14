@@ -1,0 +1,24 @@
+name: ledger
+
+services:
+  ledger:
+    build: .
+    image: ledger:local
+    container_name: ledger
+    restart: unless-stopped
+    ports:
+      # Host port is configurable in .env (LEDGER_PORT); the app listens on 8000 inside.
+      - "${LEDGER_PORT:-3050}:8000"
+    environment:
+      TZ: ${TZ:-UTC}
+      # Backups (README "Backup and restore"): nightly hour (local time) and how many
+      # nightly / manual copies to keep each.
+      LEDGER_BACKUP_HOUR: ${BACKUP_HOUR:-3}
+      LEDGER_BACKUP_KEEP: ${BACKUP_KEEP:-30}
+    volumes:
+      - ./data:/data
+      # Opt-in NAS copy: every backup is also written to /backup when it is mounted. The
+      # CIFS volume lives in compose.nas.yaml, switched on from .env (COMPOSE_FILE).
+    labels:
+      # Locally built image; Watchtower must not try to pull it.
+      com.centurylinklabs.watchtower.enable: "false"

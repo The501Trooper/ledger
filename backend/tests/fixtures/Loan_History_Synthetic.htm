@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-US">
+<head><script src='/cfi/PostAuthContent/1/?bankId=test-bank&userId=test-user&version=TESTVERSION&platform=1' type='application/javascript'></script>
+    <title>Print Transactions</title>
+    <script type="text/javascript">
+        window.print();
+    </script>
+    <link href="/Areas/MyAccountsV2/Styles/print_transactions.min.css?1" rel="stylesheet" type="text/css" />
+</head>
+
+<body><script src='/cfi/PostAuthContent/2/?bankId=test-bank&userId=test-user&version=TESTVERSION&platform=1' type='application/javascript'></script>
+    <div class="document_header">
+        <div id="bankname">Example CU</div>
+        <div id="document_type">Transaction History</div>
+    </div>
+    <div class="iris-record">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">Test Borrower</div>
+            </div>
+        </div>
+    </div>
+    <div class="iris-account iris-account--single-line" data-color="account-color-1">
+        <span class="iris-account__color-bar"></span>
+        <div class="iris-account__column iris-account__account-details">
+            <div class="iris-account__info iris-account__primary-info">
+                <span class="iris-account__account-name" title="2024 Test Car">2024 Test Car</span>
+            </div>
+        </div>
+        <div class="iris-account__column iris-account__account-details">
+            <div class="iris-account__info iris-account__secondary-info">
+                <span class="iris-account__account-number" aria-label="Account number ending in">****0000-0001</span>
+            </div>
+        </div>
+    </div>
+    <div class="statementinfo">
+        <div id="currdate">
+            <h9>Date Printed: <strong>10/22/2026</strong></h9>
+        </div>
+        <div id="stmtperiod">
+            <h9>Date Range:<strong>All Dates</strong></h9>
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <div class="header">Posted Transactions (7)</div>
+    <table id="accounts_table">
+        <thead>
+            <tr>
+<th class='date'>Date</th><th class='description'>Description</th><th class='debits'>Debits</th><th class='credits'>Credits</th><th class='balance'>Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+                    <tr class="rows">
+                                    <td class="trancdate">
+01/15/24                                    </td>
+                                        <td class="specdesp">New loan</td>
+                                        <td class="deb nowrap"></td>
+                                        <td class="cred nowrap">$15,000.00</td>
+                                    <td class="bal nowrap">$15,000.00</td>
+                    </tr>
+                    <tr class="rows">
+                                    <td class="trancdate">
+02/15/24                                    </td>
+                                        <td class="specdesp">Online banking Payment GROSS AMT: $-300.00 PRINCIPAL: $-250.00 INTEREST: $50.00 - OLDCU OLB XFR</td>
+                                        <td class="deb nowrap"></td>
+                                        <td class="cred nowrap">-$300.00</td>
+                                    <td class="bal nowrap">$14,750.00</td>
+                    </tr>
+                    <tr class="rows">
+                                    <td class="trancdate">
+03/15/24                                    </td>
+                                        <td class="specdesp">Online banking Payment GROSS AMT: $-300.00 PRINCIPAL: $-252.10 INTEREST: $47.90 - OLDCU OLB XFR</td>
+                                        <td class="deb nowrap"></td>
+                                        <td class="cred nowrap">-$300.00</td>
+                                    <td class="bal nowrap">$14,497.90</td>
+                    </tr>
+                    <tr class="rows">
+                                    <td class="trancdate">
+03/15/24                                    </td>
+                                        <td class="specdesp">Online banking Principal only payment GROSS AMT: $-400.00 PRINCIPAL: $-400.00 - OLDCU OLB XFR</td>
+                                        <td class="deb nowrap"></td>
+                                        <td class="cred nowrap">-$400.00</td>
+                                    <td class="bal nowrap">$14,097.90</td>
+                    </tr>
+                    <tr class="rows">
+                                    <td class="trancdate">
+06/16/25                                    </td>
+                                        <td class="specdesp">Online banking Payment GROSS AMT: $-300.00 PRINCIPAL: $-260.55 INTEREST: $39.45 - Example CU Online Transfer</td>
+                                        <td class="deb nowrap"></td>
+                                        <td class="cred nowrap">-$300.00</td>
+                                    <td class="bal nowrap">$13,837.35</td>
+                    </tr>
+                    <tr class="rows">
+                                    <td class="trancdate">
+07/15/25                                    </td>
+                                        <td class="specdesp">Check Principal only payment GROSS AMT: $-125.00 PRINCIPAL: $-125.00 - Warranty Cancellation</td>
+                                        <td class="deb nowrap"></td>
+                                        <td class="cred nowrap">-$125.00</td>
+                                    <td class="bal nowrap">$13,712.35</td>
+                    </tr>
+                    <tr class="rows">
+                                    <td class="trancdate">
+08/15/25                                    </td>
+                                        <td class="specdesp">Online banking Payment GROSS AMT: $-300.00 PRINCIPAL: $-263.40 INTEREST: $36.60 - Example CU Online Transfer</td>
+                                        <td class="deb nowrap"></td>
+                                        <td class="cred nowrap">-$300.00</td>
+                                    <td class="bal nowrap">$13,448.95</td>
+                    </tr>
+
+        </tbody>
+
+    </table>
+<script src='/Modules/Test.Bundle.js?1' type='text/javascript'></script><script>const Global_PersistentSessionIdentifier = 'test-session'</script><input id="RequestVerificationToken" type="hidden" value="TESTTOKEN" /><script src='/Modules/Test.Cms/cms.js?1' type='text/javascript'></script></body><script src='/cfi/PostAuthContent/3/?bankId=test-bank&userId=test-user&version=TESTVERSION&platform=1' type='application/javascript'></script>
+</html>

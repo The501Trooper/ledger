@@ -1,0 +1,146 @@
+/* Ledger design tokens v0.3 (direction 1b, dense) — derived loosely from Industry (Barlow type, steel accent ramp).
+   Apply with <html data-theme="dark|light">. Dark is the primary theme; both are first-class. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Type */
+  --font-ui: "Barlow", system-ui, sans-serif;
+  --font-label: "Barlow Condensed", "Barlow", system-ui, sans-serif; /* headings, column headers, eyebrow labels */
+  --font-num: "IBM Plex Mono", ui-monospace, monospace;              /* all money, dates, counts, raw bank descriptions */
+  --num-features: "tnum" 1, "zero" 0;
+
+  --text-micro: 11px;   /* lh 14 — condensed caps labels, axis labels */
+  --text-sm: 12px;      /* lh 16 — table cells (mono), meta */
+  --text-base: 13px;    /* lh 18 — UI body, inputs, nav */
+  --text-md: 14px;      /* lh 20 — panel titles */
+  --text-lg: 16px;      /* lh 22 — page section titles */
+  --text-xl: 20px;      /* lh 24 — page titles */
+  --text-2xl: 26px;     /* lh 30 — stat tile values */
+  --text-3xl: 34px;     /* lh 38 — hero (net worth) */
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600;
+  --tracking-caps: 0.06em;
+
+  /* Spacing — 4px base */
+  --space-0: 2px; --space-1: 4px; --space-2: 6px; --space-3: 8px; --space-4: 12px;
+  --space-5: 16px; --space-6: 20px; --space-7: 24px; --space-8: 32px; --space-9: 48px;
+
+  /* Sizes */
+  --row-h: 32px; --row-h-compact: 28px; --control-h: 28px; --control-h-lg: 32px;
+  --nav-w: 216px; --gutter: 12px; --page-pad: 16px; --panel-head-h: 36px; --toolbar-h: 40px; --nav-w-collapsed: 52px; --topbar-h: 44px;
+
+  /* Radii — square-leaning, from Industry's 4px */
+  --radius-xs: 2px; --radius-sm: 3px; --radius-md: 4px; --radius-lg: 6px; --radius-pill: 999px;
+
+  /* Motion — functional only; never animate numbers */
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --dur-instant: 60ms;  /* hover, row focus */
+  --dur-fast: 120ms;    /* popovers, menus, chips */
+  --dur-base: 180ms;    /* dialogs, toasts, panels */
+  --dur-slow: 260ms;    /* chart enter (ECharts animationDuration) */
+
+  --z-sticky: 10; --z-popover: 40; --z-dialog: 60; --z-toast: 80;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-instant: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111315;            /* app ground */
+  --surface-1: #171a1d;     /* panels, nav, table body */
+  --surface-2: #1d2125;     /* raised: table header, hover fills, inputs */
+  --surface-3: #23282d;     /* popovers, menus, tooltips, dialogs */
+  --border: #272c31;        /* hairlines, row rules */
+  --border-strong: #363d44; /* control borders, dividers that must read */
+  --text: #e4e7ea;          /* 14.8:1 on bg */
+  --text-2: #a7afb7;        /* 8.3:1 secondary */
+  --text-3: #7f8891;        /* 5.1:1 muted, placeholders, axis labels */
+  --text-on-accent: #0c141c;
+
+  --accent: #7ea5cc;        /* links, focus, selected nav, active tab */
+  --accent-fill: #749dc4;   /* primary button */
+  --accent-fill-hover: #94bce3;
+  --accent-subtle: #1b2938; /* selected rows, active chips */
+  --accent-border: #2f4a66;
+  --focus-ring: #94bce3;
+
+  --row-hover: #1a1e22;
+  --row-selected: #1b2938;
+  --row-focus: #7ea5cc;     /* 1px inset outline on the focused cell/row */
+
+  --positive: #5fc4a6;  --positive-subtle: #15302a;   /* income, net ≥ 0, reviewed */
+  --negative: #ee8d6b;  --negative-subtle: #3a2119;   /* expense, overspend, error */
+  --warning:  #e3b553;  --warning-subtle:  #352a12;   /* unprocessed, gaps, late */
+  --transfer: #ab9de3;  --transfer-subtle: #262140;   /* own-account transfers */
+  --neutral:  #8f99a3;  --neutral-subtle:  #22272c;
+
+  --shadow-1: 0 0 0 1px #272c31;
+  --shadow-2: 0 0 0 1px #363d44, 0 6px 16px rgba(0,0,0,.35);
+  --shadow-3: 0 0 0 1px #363d44, 0 16px 40px rgba(0,0,0,.5);
+  --scrim: rgba(6,8,10,.62);
+
+  /* Categorical chart palette — ordered for adjacent contrast; never the only encoding */
+  --chart-1: #6aa8e0; --chart-2: #e6a23c; --chart-3: #4cbf9a; --chart-4: #d9708a;
+  --chart-5: #b39ae6; --chart-6: #d8c95a; --chart-7: #5ec7d9; --chart-8: #e07a4f;
+  --chart-9: #8fc06a; --chart-10: #c58bc0; --chart-11: #9aa7b4; --chart-12: #c9a27a;
+  --chart-uncategorized: repeating-linear-gradient(135deg, #59616a 0 2px, #2c3136 2px 5px);
+  --chart-grid: #22272c; --chart-axis: #363d44;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f2f3;
+  --surface-1: #fbfbfc;
+  --surface-2: #f0f1f2;
+  --surface-3: #ffffff;
+  --border: #e1e2e5;
+  --border-strong: #c4c6ca;
+  --text: #1d1f20;          /* 15.2:1 */
+  --text-2: #4d5257;        /* 7.6:1 */
+  --text-3: #686d73;        /* 5.0:1 */
+  --text-on-accent: #ffffff;
+
+  --accent: #416180;
+  --accent-fill: #416180;
+  --accent-fill-hover: #2c455d;
+  --accent-subtle: #e3eefa;
+  --accent-border: #b5d9fd;
+  --focus-ring: #597ea3;
+
+  --row-hover: #f3f4f6;
+  --row-selected: #e8f1fb;
+  --row-focus: #416180;
+
+  --positive: #1d7a60;  --positive-subtle: #e2f3ed;
+  --negative: #b14d2c;  --negative-subtle: #fbe9e3;
+  --warning:  #8a6410;  --warning-subtle:  #f8efd8;
+  --transfer: #6656b0;  --transfer-subtle: #ece9f8;
+  --neutral:  #6b737b;  --neutral-subtle:  #eceef0;
+
+  --shadow-1: 0 0 0 1px #e1e2e5;
+  --shadow-2: 0 0 0 1px #dcdde0, 0 4px 12px rgba(29,31,32,.08);
+  --shadow-3: 0 0 0 1px #dcdde0, 0 14px 36px rgba(29,31,32,.16);
+  --scrim: rgba(29,31,32,.38);
+
+  --chart-1: #2f6db0; --chart-2: #b9730f; --chart-3: #1d8a68; --chart-4: #b04461;
+  --chart-5: #7c5fc4; --chart-6: #8f8010; --chart-7: #1f8fa3; --chart-8: #b84e20;
+  --chart-9: #5b8a32; --chart-10: #93508e; --chart-11: #66717d; --chart-12: #8d6a45;
+  --chart-uncategorized: repeating-linear-gradient(135deg, #9aa0a6 0 2px, #e6e7e9 2px 5px);
+  --chart-grid: #e8e9eb; --chart-axis: #c4c6ca;
+}
+
+/* Money: right-aligned, tabular, sign always explicit.
+   expense  −1,234.56  (U+2212 minus + --negative)
+   income   +1,234.56  (explicit plus + --positive)
+   transfer ⇄ 500.00   (--transfer, excluded from spend totals)
+   zero      0.00      (--text-3) */
+.money { font-family: var(--font-num); font-feature-settings: var(--num-features); text-align: right; white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Panel primitives (direction 1b) */
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); display: flex; flex-direction: column; min-width: 0; }
+.panel-head { height: var(--panel-head-h); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 0 var(--space-4); border-bottom: 1px solid var(--border); }
+.panel-title, .eyebrow { font-family: var(--font-label); font-size: 12px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-2); }
+.panel-foot { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); font-size: var(--text-sm); }
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-family: var(--font-num); font-size: 10px; color: var(--text-2); }
